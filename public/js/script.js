@@ -5,6 +5,7 @@
 
 // Form Validation
 (function() {
+    // Bootstrap's custom validation styles require JavaScript to prevent form submission if there are invalid fields. This code listens for the 'submit' event on forms with the class 'needs-validation'. If the form is invalid, it prevents submission and adds the 'was-validated' class to trigger Bootstrap's validation styles.
     'use strict';
     window.addEventListener('load', function() {
         const forms = document.querySelectorAll('.needs-validation');
@@ -22,6 +23,7 @@
 })();
 
 // Utility Functions
+// This section contains utility functions for the Student Management System, such as confirming delete actions, formatting dates, validating email and phone formats, showing alert messages, and implementing smooth scrolling behavior. These functions enhance the user experience by providing feedback and ensuring data integrity on the client side.
 const StudentManagement = {
     // Confirm delete action
     confirmDelete: function(studentName) {
@@ -90,6 +92,7 @@ const StudentManagement = {
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
+    // Auto-dismiss any existing alerts
     StudentManagement.autoDismissAlerts();
     
     // Add smooth scroll behavior

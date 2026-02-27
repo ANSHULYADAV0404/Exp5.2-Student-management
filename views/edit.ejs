@@ -12,7 +12,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">
-                📚 Student Management System
+                Student Management System
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -24,7 +24,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link btn btn-success btn-sm ms-2" href="/students/create">
-                            ➕ Add Student
+                            Add Student
                         </a>
                     </li>
                 </ul>
@@ -36,12 +36,12 @@
     <div class="container mt-4">
         <div class="row">
             <div class="col-md-8 offset-md-2">
-                <h1 class="mb-4">✏️ Edit Student Information</h1>
+                <h1 class="mb-4">Edit Student Information</h1>
 
                 <!-- Error Message -->
                 <% if (typeof error !== 'undefined' && error) { %>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        ⚠️ <%= error %>
+                        <%= error %>
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 <% } %>
@@ -187,10 +187,10 @@
                     <!-- Form Actions -->
                     <div class="d-flex gap-2 mt-4">
                         <button type="submit" class="btn btn-primary btn-lg">
-                            ✓ Update Student
+                            Update Student
                         </button>
                         <a href="/students/<%= student._id %>" class="btn btn-secondary btn-lg">
-                            ✕ Cancel
+                            Cancel
                         </a>
                     </div>
                 </form>

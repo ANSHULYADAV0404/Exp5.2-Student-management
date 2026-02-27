@@ -12,7 +12,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">
-                📚 Student Management System
+                Student Management System
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -24,7 +24,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link btn btn-success btn-sm ms-2" href="/students/create">
-                            ➕ Add Student
+                            Add Student
                         </a>
                     </li>
                 </ul>
@@ -37,12 +37,12 @@
         <!-- Success Message -->
         <% if (typeof successMessage !== 'undefined' && successMessage) { %>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                ✓ <%= successMessage %>
+                <%= successMessage %>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         <% } %>
 
-        <h1 class="mb-4">📋 Student List</h1>
+        <h1 class="mb-4">Student List</h1>
 
         <!-- Search Bar -->
         <div class="row mb-4">
@@ -55,7 +55,7 @@
                         placeholder="Search by name, email, or roll number..."
                         value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
                     >
-                    <button type="submit" class="btn btn-primary">🔍 Search</button>
+                    <button type="submit" class="btn btn-primary">Search</button>
                 </form>
             </div>
         </div>
@@ -91,10 +91,10 @@
                                 <td><%= student.phone %></td>
                                 <td><%= student.city %></td>
                                 <td>
-                                    <a href="/students/<%= student._id %>" class="btn btn-info btn-sm">👁️ View</a>
-                                    <a href="/students/<%= student._id %>/edit" class="btn btn-warning btn-sm">✏️ Edit</a>
+                                    <a href="/students/<%= student._id %>" class="btn btn-info btn-sm">View</a>
+                                    <a href="/students/<%= student._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
                                     <form action="/students/<%= student._id %>?_method=DELETE" method="POST" class="d-inline">
-                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">🗑️ Delete</button>
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
                                     </form>
                                 </td>
                             </tr>
@@ -105,7 +105,7 @@
             <p class="text-muted">Total Students: <strong><%= students.length %></strong></p>
         <% } else { %>
             <div class="alert alert-info">
-                📭 No students found. <a href="/students/create">Add a new student</a>
+                No students found. <a href="/students/create">Add a new student</a>
             </div>
         <% } %>
     </div>

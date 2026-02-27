@@ -1,4 +1,4 @@
-const Student = require('../models/Student');
+import Student from '../models/Student.js';
 
 /**
  * Controller for Student Management
@@ -6,7 +6,7 @@ const Student = require('../models/Student');
  */
 
 // GET - Display all students
-exports.getAllStudents = async (req, res) => {
+const getAllStudents = async (req, res) => {
   try {
     const students = await Student.find().sort({ createdAt: -1 });
     res.render('index', {
@@ -24,14 +24,14 @@ exports.getAllStudents = async (req, res) => {
 };
 
 // GET - Show create student form
-exports.getCreateForm = (req, res) => {
+const getCreateForm = (req, res) => {
   res.render('create', {
     title: 'Add New Student'
   });
 };
 
 // POST - Create a new student
-exports.createStudent = async (req, res) => {
+const createStudent = async (req, res) => {
   try {
     const { name, email, rollNumber, course, marks, phone, address, city, state } = req.body;
 
@@ -71,7 +71,7 @@ exports.createStudent = async (req, res) => {
 };
 
 // GET - Show single student details
-exports.getStudentById = async (req, res) => {
+const getStudentById = async (req, res) => {
   try {
     const student = await Student.findById(req.params.id);
 
@@ -96,7 +96,7 @@ exports.getStudentById = async (req, res) => {
 };
 
 // GET - Show edit student form
-exports.getEditForm = async (req, res) => {
+const getEditForm = async (req, res) => {
   try {
     const student = await Student.findById(req.params.id);
 
@@ -121,7 +121,7 @@ exports.getEditForm = async (req, res) => {
 };
 
 // PUT - Update student information
-exports.updateStudent = async (req, res) => {
+const updateStudent = async (req, res) => {
   try {
     const { name, email, rollNumber, course, marks, phone, address, city, state } = req.body;
 
@@ -177,7 +177,7 @@ exports.updateStudent = async (req, res) => {
 };
 
 // DELETE - Delete a student
-exports.deleteStudent = async (req, res) => {
+const deleteStudent = async (req, res) => {
   try {
     const student = await Student.findByIdAndDelete(req.params.id);
 
@@ -199,7 +199,7 @@ exports.deleteStudent = async (req, res) => {
 };
 
 // GET - Search students
-exports.searchStudents = async (req, res) => {
+const searchStudents = async (req, res) => {
   try {
     const { query } = req.query;
 
@@ -227,4 +227,15 @@ exports.searchStudents = async (req, res) => {
       errors: [error]
     });
   }
+};
+
+export {
+  getAllStudents,
+  getCreateForm,
+  createStudent,
+  getStudentById,
+  getEditForm,
+  updateStudent,
+  deleteStudent,
+  searchStudents
 };
