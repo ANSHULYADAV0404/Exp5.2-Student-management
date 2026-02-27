@@ -1,8 +1,7 @@
-import express from 'express';
-import { getAllStudents, getCreateForm, createStudent, getStudentById, getEditForm, updateStudent, deleteStudent, searchStudents } from '../controllers/studentController.js';
-import { studentValidationRules, validate } from '../middleware/validation.js';
-
+const express = require('express');
 const router = express.Router();
+const studentController = require('../controllers/studentController');
+const { studentValidationRules, validate } = require('../middleware/validation');
 
 /**
  * RESTful Routes for Student Management
@@ -11,15 +10,15 @@ const router = express.Router();
 
 // GET - List all students
 // Route: /students (index)
-router.get('/', getAllStudents);
+router.get('/', studentController.getAllStudents);
 
 // GET - Search students
 // Route: /students/search?query=name
-router.get('/search', searchStudents);
+router.get('/search', studentController.searchStudents);
 
 // GET - Show create form
 // Route: /students/create
-router.get('/create', getCreateForm);
+router.get('/create', studentController.getCreateForm);
 
 // POST - Create new student
 // Route: POST /students (create)
@@ -27,16 +26,16 @@ router.post(
   '/',
   studentValidationRules(),
   validate,
-  createStudent
+  studentController.createStudent
 );
 
 // GET - Show single student
 // Route: /students/:id (show)
-router.get('/:id', getStudentById);
+router.get('/:id', studentController.getStudentById);
 
 // GET - Show edit form
 // Route: /students/:id/edit
-router.get('/:id/edit', getEditForm);
+router.get('/:id/edit', studentController.getEditForm);
 
 // PUT - Update student
 // Route: PUT /students/:id (update)
@@ -44,11 +43,11 @@ router.put(
   '/:id',
   studentValidationRules(),
   validate,
-  updateStudent
+  studentController.updateStudent
 );
 
 // DELETE - Delete student
 // Route: DELETE /students/:id (destroy)
-router.delete('/:id', deleteStudent);
+router.delete('/:id', studentController.deleteStudent);
 
-export default router;
+module.exports = router;
