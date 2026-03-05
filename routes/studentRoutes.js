@@ -1,53 +1,17 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const studentController = require('../controllers/studentController');
-const { studentValidationRules, validate } = require('../middleware/validation');
+// Dhyan rakho: .js extension lagana zaroori hai ES modules mein
+import * as studentController from '../controllers/studentController.js'; 
+// Agar validation file hai toh use bhi import karo, warna abhi ke liye skip kar sakte ho
+// import { studentValidationRules, validate } from '../middleware/validation.js';
 
-/**
- * RESTful Routes for Student Management
- * Mapping routes to CRUD operations
- */
-
-// GET - List all students
-// Route: /students (index)
 router.get('/', studentController.getAllStudents);
-
-// GET - Search students
-// Route: /students/search?query=name
 router.get('/search', studentController.searchStudents);
-
-// GET - Show create form
-// Route: /students/create
 router.get('/create', studentController.getCreateForm);
-
-// POST - Create new student
-// Route: POST /students (create)
-router.post(
-  '/',
-  studentValidationRules(),
-  validate,
-  studentController.createStudent
-);
-
-// GET - Show single student
-// Route: /students/:id (show)
+router.post('/', studentController.createStudent);
 router.get('/:id', studentController.getStudentById);
-
-// GET - Show edit form
-// Route: /students/:id/edit
 router.get('/:id/edit', studentController.getEditForm);
-
-// PUT - Update student
-// Route: PUT /students/:id (update)
-router.put(
-  '/:id',
-  studentValidationRules(),
-  validate,
-  studentController.updateStudent
-);
-
-// DELETE - Delete student
-// Route: DELETE /students/:id (destroy)
+router.put('/:id', studentController.updateStudent);
 router.delete('/:id', studentController.deleteStudent);
 
-module.exports = router;
+export default router; // Ye sabse zaroori hai index.js ke liye

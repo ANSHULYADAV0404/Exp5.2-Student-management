@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "description": "Student Management System using MVC Architecture",
+  "type":"module",
   "dependencies": {
     "express": "^5.2.1",
     "express-validator": "^7.0.1",
